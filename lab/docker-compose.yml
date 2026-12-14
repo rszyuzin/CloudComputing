@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    image: multi-tenant-courses:local
+    ports:
+      - "8000:8000"
+    volumes:
+      - app-data:/data
+    environment:
+      DB_PATH: /data/app.db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  app-data:
